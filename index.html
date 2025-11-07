@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>اكتب اسمك بالهيروغليفية</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: url('background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #3b2a18;
+  direction: rtl;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* شاشة البداية */
+.start-screen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.65), rgba(0,0,0,0.85));
+  color: #f8e7b8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  text-align: center;
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.start-screen h1 {
+  font-size: 2.5em;
+  margin-bottom: 25px;
+  text-shadow: 0 0 12px #f8e7b8;
+  animation: glowText 3s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 12px #f8e7b8; }
+  to { text-shadow: 0 0 25px #ffefc0; }
+}
+
+.start-btn {
+  background: linear-gradient(90deg,#a37b2c,#c7a64a,#a37b2c);
+  background-size: 200% 200%;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-size: 1.1em;
+  cursor: pointer;
+  animation: glowBtn 2s infinite alternate;
+  transition: transform 0.2s;
+}
+
+.start-btn:hover {
+  transform: scale(1.07);
+}
+
+@keyframes glowBtn {
+  from { box-shadow: 0 0 10px #c7a64a; background-position: left; }
+  to { box-shadow: 0 0 25px #ffefc0; background-position: right; }
+}
+
+/* خلفية ضباب خفيفة */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 230, 200, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+/* ورقة البردي */
+.papyrus-card {
+  position: relative;
+  z-index: 2;
+  background: url('papyrus.jpg') no-repeat center center;
+  background-size: cover;
+  border: 2px solid #c8a043;
+  border-radius: 20px;
+  padding: 40px 35px 50px 35px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.45);
+  width: min(90%, 700px);
+  animation: float 5s ease-in-out infinite;
+  display: none;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 30px;
+  color: #4b3714;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  font-size: 18px;
+  border: none;
+  border-bottom: 2px solid #a37b2c;
+  background-color: rgba(255,255,255,0.6);
+  border-radius: 6px;
+  margin-bottom: 18px;
+  outline: none;
+  text-align: center;
+  color: #3b2a18;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 25px 0;
+}
+
+button {
+  background: linear-gradient(90deg,#b8944d,#d4af37);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  box-shadow: 0 0 10px #d4af37;
+  transform: scale(1.05);
+}
+
+#glyphArea {
+  font-family: "Segoe UI Symbol", "Noto Sans Egyptian Hieroglyphs", serif;
+  font-size: 55px;
+  color: #2f1d07;
+  margin-top: 10px;
+  min-height: 100px;
+  animation: engrave 1.5s ease-in-out forwards;
+}
+
+@keyframes engrave {
+  from { opacity: 0; filter: brightness(1.6); }
+  to { opacity: 1; filter: brightness(1); }
+}
+
+canvas { display: none; }
+
+/* 🌟 تعديل التوسيط للموبايل */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-position: center center;
+    padding: 20px;
+  }
+
+  .papyrus-card {
+    width: 95%;
+    margin: 0 auto;
+    background-position: center;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  input {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div class="start-screen" id="startScreen">
+  <h1>ادخل إلى عالم الفراعنة</h1>
+  <button class="start-btn" onclick="startExperience()">ابدأ التجربة</button>
+</div>
+
+<div class="overlay"></div>
+
+<!-- ورقة البردي -->
+<div class="papyrus-card" id="papyrusCard">
+  <h1>📜 اكتب اسمك بالهيروغليفية 📜</h1>
+  <input id="nameInput" placeholder="اكتب اسمك هنا..." />
+  <div class="buttons">
+    <button id="convertBtn">ابدأ التجربة</button>
+    <button id="downloadBtn">تحميل</button>
+    <button id="clearBtn">مسح</button>
+  </div>
+  <div id="glyphArea"></div>
+  <canvas id="cardCanvas" width="420" height="200"></canvas>
+</div>
+
+<audio id="bgMusic" src="music.mp3" autoplay loop preload="auto"></audio>
+
+<script>
+const map = {
+  'A':'𓄿','B':'𓃀','C':'𓍿','D':'𓂧','E':'𓇌','F':'𓆑','G':'𓎼',
+  'H':'𓉔','I':'𓇋','J':'𓊃','K':'𓎡','L':'𓃭','M':'𓅓','N':'𓈖',
+  'O':'𓅱','P':'𓊪','Q':'𓈎','R':'𓂋','S':'𓋴','T':'𓏏','U':'𓅱',
+  'V':'𓆑','W':'𓅱','X':'𓐍','Y':'𓇋','Z':'𓊃',
+  'ا':'𓄿','ب':'𓃀','ت':'𓏏','ث':'𓍿','ج':'𓎼','ح':'𓉔','خ':'𓐍',
+  'د':'𓂧','ر':'𓂋','ز':'𓊃','س':'𓋴','ش':'𓈙','ص':'𓍑',
+  'ض':'𓍑','ط':'𓏏','ظ':'𓏏','ع':'𓂝','غ':'𓎼','ف':'𓆑','ق':'𓈎',
+  'ك':'𓎡','ل':'𓃭','م':'𓅓','ن':'𓈖','ه':'𓉔','و':'𓅱','ي':'𓇋'
+};
+
+function startExperience(){
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('papyrusCard').style.display='block';
+}
+
+const input=document.getElementById('nameInput');
+const glyphArea=document.getElementById('glyphArea');
+const canvas=document.getElementById('cardCanvas');
+
+document.getElementById('convertBtn').onclick=()=>{
+  const val=input.value.trim();
+  if(!val)return;
+  let glyphs='';
+  for(let ch of val){ glyphs+=map[ch.toUpperCase()]||map[ch]||' '; }
+  animateEngraving(glyphs);
+  drawCard(val,glyphs);
+};
+
+document.getElementById('clearBtn').onclick=()=>{
+  input.value='';
+  glyphArea.textContent='';
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  canvas.style.display='none';
+};
+
+document.getElementById('downloadBtn').onclick=()=>{
+  const glyphs=glyphArea.textContent;
+  if(!glyphs){alert('اعمل تحويل الأول');return;}
+  drawCard(input.value,glyphs);
+  const link=document.createElement('a');
+  link.download=input.value+'-hieroglyph.png';
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+};
+
+function animateEngraving(glyphs){
+  glyphArea.textContent='';
+  let i=0;
+  const interval=setInterval(()=>{
+    glyphArea.textContent+=glyphs[i]||'';
+    i++;
+    if(i>=glyphs.length) clearInterval(interval);
+  },150);
+}
+
+function drawCard(name,glyphs){
+  canvas.style.display='block';
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  const grad=ctx.createLinearGradient(0,0,0,200);
+  grad.addColorStop(0,'#fff8e6');
+  grad.addColorStop(1,'#f5e2b3');
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle='#6a4c1a';
+  ctx.font='bold 18px "Segoe UI"';
+  ctx.textAlign='center';
+  ctx.fillText('اكتب اسمك بالهيروغليفية',canvas.width/2,26);
+  ctx.font='14px "Segoe UI"';
+  ctx.fillText(name,canvas.width/2,50);
+  ctx.font='48px "Segoe UI Symbol"';
+  ctx.fillText(glyphs,canvas.width/2,canvas.height/2+20);
+  ctx.font='12px "Segoe UI"';
+  ctx.fillStyle='#a37b2c';
+  ctx.fillText('Egyptian Heritage Booth',canvas.width/2,canvas.height-14);
+}
+</script>
+</body>
+</html>
